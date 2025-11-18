@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InstaSave - Download Instagram Photos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #E1306C;
+            --secondary: #405DE6;
+            --dark: #262626;
+            --light: #f8f9fa;
+            --gray: #8e8e8e;
+            --border: #dbdbdb;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            background-color: #fafafa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        header {
+            background: linear-gradient(45deg, var(--secondary), var(--primary));
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        .logo i {
+            margin-right: 10px;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        nav ul li {
+            margin-left: 20px;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+        nav ul li a:hover {
+            opacity: 0.8;
+        }
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        .hero {
+            padding: 60px 0;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1611162617474-5b21e879e113?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80') no-repeat center/cover;
+            color: white;
+        }
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        .download-form {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        .btn {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--secondary), var(--primary));
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .btn-block {
+            display: block;
+            width: 100%;
+        }
+        .features {
+            padding: 60px 0;
+            background: white;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2rem;
+            color: var(--dark);
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .feature-card {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--secondary), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .feature-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        .ad-container {
+            margin: 30px 0;
+            text-align: center;
+            background: #f0f0f0;
+            padding: 20px;
+            border-radius: 5px;
+        }
+        .ad-label {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-bottom: 10px;
+        }
+        .ad-space {
+            width: 100%;
+            height: 90px;
+            background: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            font-size: 0.9rem;
+            margin: 0 auto;
+        }
+        .ad-horizontal {
+            max-width: 728px;
+        }
+        .ad-vertical {
+            max-width: 300px;
+            height: 250px;
+        }
+        .how-it-works {
+            padding: 60px 0;
+            background: #f8f9fa;
+        }
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .step {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            padding: 0 15px;
+            margin-bottom: 30px;
+        }
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, var(--secondary), var(--primary));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 20px;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        .footer-column ul {
+            list-style: none;
+        }
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-column ul li a:hover {
+            color: white;
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #999;
+            font-size: 0.9rem;
+        }
+        .page-content {
+            padding: 60px 0;
+            min-height: 70vh;
+        }
+        .page-content h1 {
+            margin-bottom: 20px;
+            font-size: 2.2rem;
+        }
+        .page-content h2 {
+            margin: 30px 0 15px;
+            font-size: 1.5rem;
+        }
+        .page-content p {
+            margin-bottom: 15px;
+        }
+        .page-content ul, .page-content ol {
+            margin-bottom: 20px;
+            padding-left: 20px;
+        }
+        .page-content li {
+            margin-bottom: 8px;
+        }
+        .hidden {
+            display: none;
+        }
+        .result-container {
+            margin-top: 30px;
+            text-align: center;
+        }
+        .result-image {
+            max-width: 100%;
+            max-height: 400px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .download-btn {
+            margin-top: 15px;
+        }
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: var(--dark);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+            nav ul.show {
+                display: flex;
+            }
+            nav ul li {
+                margin: 10px 0;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .steps {
+                flex-direction: column;
+            }
+            .step {
+                margin-bottom: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fab fa-instagram"></i>
+                    <span>InstaSave</span>
+                </div>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="nav-link" data-page="home">Home</a></li>
+                        <li><a href="#" class="nav-link" data-page="about">About Us</a></li>
+                        <li><a href="#" class="nav-link" data-page="contact">Contact Us</a></li>
+                        <li><a href="#" class="nav-link" data-page="disclaimer">Disclaimer</a></li>
+                        <li><a href="#" class="nav-link" data-page="privacy">Privacy Policy</a></li>
+                        <li><a href="#" class="nav-link" data-page="terms">Terms & Conditions</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Home Page -->
+        <section id="home" class="page">
+            <section class="hero">
+                <div class="container">
+                    <h1>Download Instagram Photos in High Quality</h1>
+                    <p>Simply paste the Instagram photo URL and download it instantly. No registration required.</p>
+                    
+                    <div class="download-form">
+                        <div class="form-group">
+                            <input type="text" id="instagram-url" placeholder="Paste Instagram photo URL here..." autocomplete="off">
+                        </div>
+                        <button class="btn btn-block" id="download-btn">Download Photo</button>
+                    </div>
+                    
+                    <div class="result-container" id="result-container">
+                        <!-- Results will be displayed here -->
+                    </div>
+                </div>
+            </section>
+
+            <div class="ad-container">
+                <div class="ad-label">Advertisement</div>
+                <div class="ad-space ad-horizontal">Ad Space (728x90) - Adsense/Adstera</div>
+            </div>
+
+            <section class="features">
+                <div class="container">
+                    <h2 class="section-title">Why Choose InstaSave?</h2>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <h3>Fast Download</h3>
+                            <p>Download Instagram photos in seconds with our optimized process.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h3>Safe & Secure</h3>
+                            <p>We don't store any of your data. Your privacy is our priority.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <h3>Mobile Friendly</h3>
+                            <p>Works perfectly on all devices - desktop, tablet, and mobile.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-cloud-download-alt"></i>
+                            </div>
+                            <h3>High Quality</h3>
+                            <p>Download photos in their original quality without any compression.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="ad-container">
+                <div class="ad-label">Advertisement</div>
+                <div class="ad-space ad-vertical">Ad Space (300x250) - Adsense/Adstera</div>
+            </div>
+
+            <section class="how-it-works">
+                <div class="container">
+                    <h2 class="section-title">How It Works</h2>
+                    <div class="steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <h3>Copy URL</h3>
+                            <p>Copy the Instagram photo URL from the app or website.</p>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <h3>Paste URL</h3>
+                            <p>Paste the copied URL into the input field above.</p>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <h3>Download</h3>
+                            <p>Click the download button and save your photo instantly.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="ad-container">
+                <div class="ad-label">Advertisement</div>
+                <div class="ad-space ad-horizontal">Ad Space (728x90) - Adsense/Adstera</div>
+            </div>
+        </section>
+
+        <!-- About Us Page -->
+        <section id="about" class="page hidden">
+            <div class="container page-content">
+                <h1>About Us</h1>
+                <p>Welcome to InstaSave, your go-to solution for downloading Instagram photos quickly and easily. Our mission is to provide a simple, user-friendly tool that allows you to save your favorite Instagram content without any hassle.</p>
+                
+                <h2>Our Story</h2>
+                <p>InstaSave was founded in 2023 by a team of developers who recognized the need for a reliable Instagram photo downloader. We noticed that many existing solutions were either too complicated, filled with ads, or didn't work consistently.</p>
+                
+                <p>We set out to create a tool that would be:</p>
+                <ul>
+                    <li>Easy to use with a clean, intuitive interface</li>
+                    <li>Fast and reliable</li>
+                    <li>Completely free with no hidden costs</li>
+                    <li>Respectful of user privacy</li>
+                </ul>
+                
+                <h2>Our Values</h2>
+                <p>At InstaSave, we believe in:</p>
+                <ol>
+                    <li><strong>User Privacy:</strong> We don't store any of your personal data or downloaded content.</li>
+                    <li><strong>Simplicity:</strong> We keep our tool straightforward and easy to use for everyone.</li>
+                    <li><strong>Transparency:</strong> We're open about how our service works and what data we collect (which is minimal).</li>
+                    <li><strong>Continuous Improvement:</strong> We're always working to make InstaSave better.</li>
+                </ol>
+                
+                <p>Thank you for choosing InstaSave. We hope our tool makes your Instagram experience even better!</p>
+            </div>
+        </section>
+
+        <!-- Contact Us Page -->
+        <section id="contact" class="page hidden">
+            <div class="container page-content">
+                <h1>Contact Us</h1>
+                <p>We'd love to hear from you! Whether you have a question, feedback, or need support, please don't hesitate to reach out.</p>
+                
+                <h2>Get In Touch</h2>
+                <p>If you're experiencing any issues with our service or have suggestions for improvement, please contact us using the information below:</p>
+                
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 5px; margin: 20px 0;">
+                    <p><strong>Email:</strong> support@instasave.com</p>
+                    <p><strong>Response Time:</strong> We typically respond within 24 hours</p>
+                </div>
+                
+                <h2>Frequently Asked Questions</h2>
+                
+                <h3>Is InstaSave free to use?</h3>
+                <p>Yes, InstaSave is completely free to use. We may display ads to support the maintenance and development of the service.</p>
+                
+                <h3>Do I need to create an account?</h3>
+                <p>No, you don't need to create an account or provide any personal information to use our service.</p>
+                
+                <h3>Is it legal to download Instagram photos?</h3>
+                <p>InstaSave is a tool that should be used responsibly. Please respect copyright laws and only download content that you have permission to use, or for personal use as allowed by applicable laws.</p>
+                
+                <h3>The download isn't working. What should I do?</h3>
+                <p>Please ensure you're using a valid Instagram photo URL. If you're still having issues, contact our support team.</p>
+            </div>
+        </section>
+
+        <!-- Disclaimer Page -->
+        <section id="disclaimer" class="page hidden">
+            <div class="container page-content">
+                <h1>Disclaimer</h1>
+                <p>Last updated: June 15, 2023</p>
+                
+                <h2>Interpretation and Definitions</h2>
+                <p>The words of which the initial letter is capitalized have meanings defined under the following conditions. The following definitions shall have the same meaning regardless of whether they appear in singular or in plural.</p>
+                
+                <h2>Disclaimer</h2>
+                <p>The information contained on the InstaSave service is for general information purposes only.</p>
+                
+                <p>InstaSave assumes no responsibility for errors or omissions in the contents of the Service.</p>
+                
+                <p>In no event shall InstaSave be liable for any special, direct, indirect, consequential, or incidental damages or any damages whatsoever, whether in an action of contract, negligence or other tort, arising out of or in connection with the use of the Service or the contents of the Service. InstaSave reserves the right to make additions, deletions, or modifications to the contents on the Service at any time without prior notice.</p>
+                
+                <h2>External Links Disclaimer</h2>
+                <p>The Service may contain links to external websites that are not provided or maintained by or in any way affiliated with InstaSave.</p>
+                
+                <p>Please note that InstaSave does not guarantee the accuracy, relevance, timeliness, or completeness of any information on these external websites.</p>
+                
+                <h2>Fair Use Disclaimer</h2>
+                <p>InstaSave may use copyrighted material which has not always been specifically authorized by the copyright owner. InstaSave is making such material available for criticism, comment, news reporting, teaching, scholarship, or research.</p>
+                
+                <p>InstaSave believes this constitutes a "fair use" of any such copyrighted material as provided for in section 107 of the United States Copyright law.</p>
+                
+                <p>If you wish to use copyrighted material from the Service for your own purposes that go beyond fair use, you must obtain permission from the copyright owner.</p>
+            </div>
+        </section>
+
+        <!-- Privacy Policy Page -->
+        <section id="privacy" class="page hidden">
+            <div class="container page-content">
+                <h1>Privacy Policy</h1>
+                <p>Last updated: June 15, 2023</p>
+                
+                <p>This Privacy Policy describes Our policies and procedures on the collection, use and disclosure of Your information when You use the Service and tells You about Your privacy rights and how the law protects You.</p>
+                
+                <p>We use Your Personal data to provide and improve the Service. By using the Service, You agree to the collection and use of information in accordance with this Privacy Policy.</p>
+                
+                <h2>Interpretation and Definitions</h2>
+                <p>The words of which the initial letter is capitalized have meanings defined under the following conditions. The following definitions shall have the same meaning regardless of whether they appear in singular or in plural.</p>
+                
+                <h2>Collecting and Using Your Personal Data</h2>
+                <h3>Types of Data Collected</h3>
+                
+                <h4>Personal Data</h4>
+                <p>While using Our Service, We may ask You to provide Us with certain personally identifiable information that can be used to contact or identify You. Personally identifiable information may include, but is not limited to:</p>
+                <ul>
+                    <li>Usage Data</li>
+                </ul>
+                
+                <h4>Usage Data</h4>
+                <p>Usage Data is collected automatically when using the Service.</p>
+                <p>Usage Data may include information such as Your Device's Internet Protocol address (e.g. IP address), browser type, browser version, the pages of our Service that You visit, the time and date of Your visit, the time spent on those pages, unique device identifiers and other diagnostic data.</p>
+                
+                <h2>Use of Your Personal Data</h2>
+                <p>The Company may use Personal Data for the following purposes:</p>
+                <ul>
+                    <li><strong>To provide and maintain our Service</strong>, including to monitor the usage of our Service.</li>
+                    <li><strong>To manage Your requests:</strong> To attend and manage Your requests to Us.</li>
+                </ul>
+                
+                <h2>Retention of Your Personal Data</h2>
+                <p>The Company will retain Your Personal Data only for as long as is necessary for the purposes set out in this Privacy Policy. We will retain and use Your Personal Data to the extent necessary to comply with our legal obligations, resolve disputes, and enforce our legal agreements and policies.</p>
+            </div>
+        </section>
+
+        <!-- Terms & Conditions Page -->
+        <section id="terms" class="page hidden">
+            <div class="container page-content">
+                <h1>Terms and Conditions</h1>
+                <p>Last updated: June 15, 2023</p>
+                
+                <p>Please read these terms and conditions carefully before using Our Service.</p>
+                
+                <h2>Interpretation and Definitions</h2>
+                <p>The words of which the initial letter is capitalized have meanings defined under the following conditions. The following definitions shall have the same meaning regardless of whether they appear in singular or in plural.</p>
+                
+                <h2>Acknowledgment</h2>
+                <p>These are the Terms and Conditions governing the use of this Service and the agreement that operates between You and the Company. These Terms and Conditions set out the rights and obligations of all users regarding the use of the Service.</p>
+                
+                <p>Your access to and use of the Service is conditioned on Your acceptance of and compliance with these Terms and Conditions. These Terms and Conditions apply to all visitors, users and others who access or use the Service.</p>
+                
+                <p>By accessing or using the Service You agree to be bound by these Terms and Conditions. If You disagree with any part of these Terms and Conditions then You may not access the Service.</p>
+                
+                <h2>User Responsibilities</h2>
+                <p>As a user of InstaSave, you agree to:</p>
+                <ul>
+                    <li>Use the service only for lawful purposes</li>
+                    <li>Respect copyright and intellectual property rights</li>
+                    <li>Not use the service to download content you do not have permission to use</li>
+                    <li>Not use the service for commercial purposes without appropriate authorization</li>
+                </ul>
+                
+                <h2>Intellectual Property</h2>
+                <p>The Service and its original content (excluding Content provided by users), features and functionality are and will remain the exclusive property of the Company and its licensors.</p>
+                
+                <p>The Service is protected by copyright, trademark, and other laws of both the Country and foreign countries.</p>
+                
+                <p>Our trademarks and trade dress may not be used in connection with any product or service without the prior written consent of the Company.</p>
+                
+                <h2>Termination</h2>
+                <p>We may terminate or suspend Your access immediately, without prior notice or liability, for any reason whatsoever, including without limitation if You breach these Terms and Conditions.</p>
+                
+                <p>Upon termination, Your right to use the Service will cease immediately.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>InstaSave</h3>
+                    <p>The easiest way to download Instagram photos in high quality. Fast, free, and secure.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#" class="nav-link" data-page="home">Home</a></li>
+                        <li><a href="#" class="nav-link" data-page="about">About Us</a></li>
+                        <li><a href="#" class="nav-link" data-page="contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#" class="nav-link" data-page="disclaimer">Disclaimer</a></li>
+                        <li><a href="#" class="nav-link" data-page="privacy">Privacy Policy</a></li>
+                        <li><a href="#" class="nav-link" data-page="terms">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Connect With Us</h3>
+                    <ul>
+                        <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                        <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                        <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="ad-container">
+                <div class="ad-label">Advertisement</div>
+                <div class="ad-space ad-horizontal">Ad Space (728x90) - Adsense/Adstera</div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 InstaSave. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pages = document.querySelectorAll('.page');
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const navMenu = document.querySelector('nav ul');
+            
+            // Show home page by default
+            showPage('home');
+            
+            // Navigation click event
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    showPage(pageId);
+                    
+                    // Close mobile menu if open
+                    if (navMenu.classList.contains('show')) {
+                        navMenu.classList.remove('show');
+                    }
+                });
+            });
+            
+            // Mobile menu toggle
+            mobileMenuBtn.addEventListener('click', function() {
+                navMenu.classList.toggle('show');
+            });
+            
+            // Function to show specific page
+            function showPage(pageId) {
+                pages.forEach(page => {
+                    if (page.id === pageId) {
+                        page.classList.remove('hidden');
+                    } else {
+                        page.classList.add('hidden');
+                    }
+                });
+                
+                // Update active nav link
+                navLinks.forEach(link => {
+                    if (link.getAttribute('data-page') === pageId) {
+                        link.classList.add('active');
+                    } else {
+                        link.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Download functionality (simulated)
+            const downloadBtn = document.getElementById('download-btn');
+            const instagramUrlInput = document.getElementById('instagram-url');
+            const resultContainer = document.getElementById('result-container');
+            
+            downloadBtn.addEventListener('click', function() {
+                const url = instagramUrlInput.value.trim();
+                
+                if (!url) {
+                    alert('Please enter an Instagram photo URL');
+                    return;
+                }
+                
+                // Simple validation for Instagram URL
+                if (!url.includes('instagram.com')) {
+                    alert('Please enter a valid Instagram URL');
+                    return;
+                }
+                
+                // Show loading state
+                downloadBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Downloading...';
+                downloadBtn.disabled = true;
+                
+                // Simulate download process
+                setTimeout(() => {
+                    // Reset button
+                    downloadBtn.innerHTML = 'Download Photo';
+                    downloadBtn.disabled = false;
+                    
+                    // Show result (in a real app, this would be the actual downloaded image)
+                    resultContainer.innerHTML = `
+                        <div style="padding: 20px; background: #f8f9fa; border-radius: 10px;">
+                            <h3>Download Ready!</h3>
+                            <p>Your Instagram photo has been processed successfully.</p>
+                            <div style="margin: 20px 0;">
+                                <img src="https://images.unsplash.com/photo-1579546929662-711aa81148cf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Sample Instagram Photo" class="result-image">
+                            </div>
+                            <button class="btn download-btn">
+                                <i class="fas fa-download"></i> Download Photo
+                            </button>
+                            <p style="margin-top: 15px; font-size: 0.9rem; color: #666;">
+                                Note: This is a demo. In a real application, this would be the actual Instagram photo.
+                            </p>
+                        </div>
+                    `;
+                    
+                    // Scroll to result
+                    resultContainer.scrollIntoView({ behavior: 'smooth' });
+                }, 1500);
+            });
+        });
+    </script>
+</body>
+                                                                                     </html>
